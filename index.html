@@ -352,10 +352,8 @@
   .btn-fn-primary{background:var(--blue);color:#fff;border-color:var(--blue);}
   .btn-fn-primary:hover{background:var(--blue-dark);color:#fff;}
   .file-cell{display:flex;flex-direction:column;gap:2px;}
-  .file-cell{display:flex;flex-direction:column;gap:2px;}
   .file-cell .fn{font-weight:700;color:var(--text);word-break:break-all;font-size:12.5px;}
   .file-cell .ft{font-size:11.5px;color:var(--text-soft);}
-  .roster-footer{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:13px;}
 
   @media (max-width:800px){
     .system-bar{padding:0 12px;}.breadcrumb{overflow:hidden;text-overflow:ellipsis;}.simple-mode{display:none;}
@@ -363,7 +361,6 @@
     .tabs{overflow-x:auto;}.tabs li{min-width:175px;flex:0 0 175px;}
     .meta-bar{gap:8px;}.meta-bar span:not(:last-child)::after{display:none;}
     .search-box{padding:18px 16px;}.roster-tools .roster-title{width:100%;}
-    .roster-footer{flex-direction:column;}.roster-footer .actions{align-self:flex-end;}
   }
 
 </style>
@@ -503,15 +500,6 @@
             </tr>
           </tbody>
         </table>
-        </div>
-        <div class="actions" style="justify-content:space-between;margin-top:12px;">
-          <span class="hint">共 4 筆，顯示第 1–4 筆</span>
-          <div class="actions" style="margin:0;">
-            <button class="btn btn-outline btn-sm">上一頁</button>
-            <button class="btn btn-outline btn-sm">1</button>
-            <button class="btn btn-outline btn-sm">下一頁</button>
-          </div>
-      </div>
         </div>
       </div>
     </div>
@@ -1123,21 +1111,8 @@
           </tbody>
         </table>
         </div>
-      </div>
     </div>
 
-    <div class="roster-footer">
-      <div>
-        <button class="btn btn-green btn-sm">批次上傳名冊</button>
-        <p class="hint">名冊須依回饋類別分別上傳，第一類與第二類請使用各自範本；支援 .xlsx／.csv，單檔上限 10 MB。</p>
-      </div>
-      <div class="actions" style="margin:0;">
-        <button class="btn btn-outline btn-sm">上一頁</button>
-        <button class="btn btn-outline btn-sm">1</button>
-        <button class="btn btn-outline btn-sm">下一頁</button>
-      </div>
-    </div>
-  </section>
   </section>
   <section class="panel" id="t5">
     <div class="placeholder-panel"><div class="ic">💰</div>核算回饋金額（維持原有作業流程）</div>
