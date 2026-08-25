@@ -24,42 +24,61 @@
   body{
     margin:0;
     font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-    background:var(--bg);
+    background:#fff;
     color:var(--text);
     font-size:14px;
   }
-  .app{max-width:1240px;margin:0 auto;padding:18px 20px 60px;}
+  .system-bar{
+    height:46px;border-bottom:1px solid #d9d9d9;padding:0 22px;
+    display:flex;align-items:center;justify-content:space-between;background:#fff;
+    color:#222;font-size:14px;
+  }
+  .breadcrumb{display:flex;align-items:center;gap:9px;white-space:nowrap;}
+  .breadcrumb .home-mark{font-size:16px;color:#111;line-height:1;}
+  .breadcrumb a{color:#1f5a78;text-decoration:underline;text-underline-offset:2px;}
+  .simple-mode{display:flex;align-items:center;gap:8px;color:#444;font-size:12px;}
+  .simple-switch{width:35px;height:18px;border-radius:10px;background:#ddd;position:relative;border:1px solid #ccc;}
+  .simple-switch::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;}
+  .app{max-width:1254px;margin:0 auto;padding:22px 22px 60px;}
+  .back-row{margin-bottom:50px;}
+  .back-btn{
+    display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border:1px solid #0085b0;
+    border-radius:18px;background:#fff;color:#006b93;font-size:14px;font-weight:700;cursor:pointer;
+  }
 
   /* ---------- Tabs ---------- */
-  .tabs{display:flex;list-style:none;margin:0 0 18px;padding:0;gap:2px;}
+  .tabs{display:flex;list-style:none;margin:0 0 30px;padding:0;gap:0;overflow:hidden;}
   .tabs li{
     flex:1;
     position:relative;
-    background:var(--gray-tab);
-    color:var(--gray-tab-text);
+    background:#e9e9e9;
+    color:#666;
     text-align:center;
-    padding:14px 10px 14px 26px;
+    padding:17px 10px 17px 28px;
     font-weight:700;
-    font-size:13.5px;
+    font-size:14px;
     cursor:pointer;
-    clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%);
-    margin-left:-14px;
+    clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%);
+    margin-left:-15px;
+    border-right:6px solid #fff;
     transition:.15s;
   }
-  .tabs li:first-child{margin-left:0;clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%);}
-  .tabs li.new{background:#dcecec;color:var(--teal-dark);}
-  .tabs li.active{background:var(--teal-dark);color:#fff;z-index:2;}
+  .tabs li:first-child{margin-left:0;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%);}
+  .tabs li.new{background:#e9e9e9;color:#666;}
+  .tabs li.active{background:#72bed0;color:#003e57;z-index:2;}
   .tabs li:hover:not(.active){filter:brightness(0.96);}
 
   .panel{display:none;}
   .panel.active{display:block;}
 
   .meta-bar{
-    background:#fff;border:1px solid var(--border);border-radius:4px;
-    padding:10px 16px;margin-bottom:16px;font-size:13px;color:var(--text-soft);
-    display:flex;gap:26px;flex-wrap:wrap;
+    background:#fff;border:0;border-radius:0;
+    padding:0 7px;margin-bottom:20px;font-size:13px;color:#006b93;
+    display:flex;gap:0;flex-wrap:wrap;font-weight:700;
   }
-  .meta-bar b{color:var(--text);}
+  .meta-bar span{display:flex;align-items:center;}
+  .meta-bar span:not(:last-child)::after{content:"";width:1px;height:15px;background:#0087aa;margin:0 16px;}
+  .meta-bar b{color:#006b93;}
 
   .card{background:#fff;border:1px solid var(--border);border-radius:6px;margin-bottom:16px;overflow:hidden;}
   .card-head{
@@ -254,10 +273,117 @@
   th.sortable.sort-asc .sort-ic::after{content:"▲";color:var(--teal-dark);}
   th.sortable.sort-desc .sort-ic::after{content:"▼";color:var(--teal-dark);}
   th.sortable:not(.sort-asc):not(.sort-desc) .sort-ic::after{content:"↕";}
+  /* ---------- Tab 3 : 試算條件 ---------- */
+  .cf-list{margin:0;}
+  .cf-row{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:9px 0;border-bottom:1px dashed #eef1f2;
+  }
+  .cf-row:last-child{border-bottom:none;}
+  .cf-label{font-size:13px;color:var(--text);min-width:260px;}
+  .cf-sub{color:var(--text-soft);font-size:12px;font-weight:400;}
+  .cf-value-wrap{display:flex;align-items:center;gap:6px;}
+  .cf-unit{font-size:12px;color:var(--text-soft);white-space:nowrap;}
+  .cf-input{
+    width:160px;padding:6px 10px;font-size:13.5px;font-weight:700;
+    border:1px solid #c7d1d4;border-radius:4px;color:var(--text);background:#fff;
+  }
+  .cf-input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 2px rgba(43,125,134,.15);}
+  .cf-pill{
+    display:inline-block;min-width:64px;padding:5px 12px;border-radius:4px;
+    font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;
+  }
+  .cf-readonly{background:#eef2f3;color:var(--text);border:1px solid #e0e7e8;}
+  .cf-computed{background:#e2f5ea;color:#1f7a4d;border:1px solid #c3e6d3;}
+  .cf-source-note{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    margin-top:12px;padding-top:12px;border-top:1px solid #eef1f2;
+    font-size:12px;color:var(--text-soft);
+  }
+
+  /* ---------- Tab 4 : 名冊查詢與上傳 ---------- */
+  .workflow-page{background:#fff;}
+  .query-section{margin-bottom:34px;}
+  .search-title{
+    display:flex;align-items:center;justify-content:space-between;
+    border-bottom:1px solid #00789e;padding:0 4px 5px;margin-bottom:22px;
+  }
+  .search-title h3{margin:0;font-size:16px;color:#006b93;}
+  .search-title h3 span{border-bottom:3px solid #008ab5;padding:0 2px 5px;}
+  .caret-circle{
+    width:21px;height:21px;border-radius:50%;background:#087da1;color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-size:10px;cursor:pointer;margin-bottom:-16px;
+  }
+  .search-box{background:#f3fafc;border:0;border-radius:3px;padding:22px 27px 27px;min-height:174px;}
+  .search-box .row{gap:18px;}
+  .search-box label{color:#006b93;font-size:13px;margin-bottom:8px;}
+  .search-box input[type=text]{max-width:570px;height:35px;}
+  .search-box select{height:35px;}
+  .search-actions{display:flex;gap:20px;justify-content:center;margin-top:26px;}
+  .search-actions .btn{min-width:90px;justify-content:center;padding:8px 16px;}
+  .roster-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 13px;}
+  .roster-tools .btn{border-color:#00a277;color:#008c68;border-radius:4px;background:#fff;}
+  .roster-tools .btn:hover{background:#f1fbf7;}
+  .roster-tools .roster-title{margin-right:auto;color:#006b93;font-size:16px;font-weight:700;}
+  .table-scroll{width:100%;overflow-x:auto;}
+
+  table.bordered,table.table-ui{border:0;}
+  table.bordered{min-width:1180px;}
+  table.table-wide{min-width:1180px;}
+  table.bordered thead th,table.table-ui thead th{border-right:1px solid #c3d3d8;border-bottom:0;color:#006b93;background:#dceef3;padding:10px 8px;}
+  table.bordered thead th:last-child,table.table-ui thead th:last-child{border-right:0;}
+  table.bordered tbody td,table.table-ui tbody td{border:0;border-right:1px solid #d4d0ca;border-bottom:1px solid #d4d0ca;vertical-align:middle;padding:9px 8px;background:#fff;}
+  table.bordered tbody td:last-child,table.table-ui tbody td:last-child{border-right:0;}
+  table.bordered tbody tr:hover td,table.table-ui tbody tr:hover td{background:#f5fbfc;}
+  .col-no{width:56px;text-align:center;}
+  .col-num{width:170px;text-align:right;font-variant-numeric:tabular-nums;}
+  .col-status{width:90px;}
+  .status-pending{color:var(--amber);font-weight:700;}
+  .status-done{color:#1f8a53;font-weight:700;}
+  .fn-cell{display:flex;gap:8px;flex-wrap:wrap;}
+  .btn-fn{
+    display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:4px;
+    font-size:12.5px;font-weight:700;cursor:pointer;background:#fff;
+    color:var(--blue-dark);border:1px solid #b7d2dc;white-space:nowrap;
+  }
+  .btn-fn:hover{background:#eaf3f7;}
+  .col-cat{width:92px;text-align:center;}
+  .col-file{min-width:190px;}
+  .btn-fn-primary{background:var(--blue);color:#fff;border-color:var(--blue);}
+  .btn-fn-primary:hover{background:var(--blue-dark);color:#fff;}
+  .file-cell{display:flex;flex-direction:column;gap:2px;}
+  .file-cell .fn{font-weight:700;color:var(--text);word-break:break-all;font-size:12.5px;}
+  .file-cell .ft{font-size:11.5px;color:var(--text-soft);}
+  .roster-footer{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:13px;}
+
+  @media (max-width:800px){
+    .system-bar{padding:0 12px;}.breadcrumb{overflow:hidden;text-overflow:ellipsis;}.simple-mode{display:none;}
+    .app{padding:16px 12px 40px;}.back-row{margin-bottom:28px;}
+    .tabs{overflow-x:auto;}.tabs li{min-width:175px;flex:0 0 175px;}
+    .meta-bar{gap:8px;}.meta-bar span:not(:last-child)::after{display:none;}
+    .search-box{padding:18px 16px;}.roster-tools .roster-title{width:100%;}
+    .roster-footer{flex-direction:column;}.roster-footer .actions{align-self:flex-end;}
+  }
+
 </style>
 </head>
 <body>
+<header class="system-bar">
+  <div class="breadcrumb">
+    <span class="home-mark">&#9873;</span>
+    <strong>礦產權利金回饋金撥放</strong>
+    <span>/</span>
+    <a href="#">回饋金撥放管理</a>
+    <span>/</span>
+    <span id="currentPageTitle">1.回饋範圍確認</span>
+  </div>
+  <div class="simple-mode"><span>寬版模式</span><span class="simple-switch" aria-hidden="true"></span></div>
+</header>
 <div class="app">
+
+  <div class="back-row">
+    <button class="back-btn" type="button">&#8249; 回列表</button>
+  </div>
 
   <ul class="tabs">
     <li class="new active" data-tab="t1">1. 回饋範圍確認</li>
@@ -285,18 +411,106 @@
         <button class="btn btn-primary btn-sm">⬇ 匯出清單</button>
       </div>
       <div class="card-body">
-        <p class="hint">系統將自動比對礦業權者是否同時符合以下三項條件：① 已核定用地／井位　② 礦業簿有實際生產量　③ 前年度（12/31前）已實收繳納權利金，僅列出同時符合資格者</p>
-        <p class="hint" style="margin-bottom:12px;">說明：生產區間採計 N（當年）－3 年 7 月至 N－2 年 6 月；權利金採計 N－3 下期至 N－2 上期。</p>
-        <table>
+        <p class="hint">系統將自動比對礦業權者是否同時符合以下三項條件：① 已核定用地／井位　② 礦業簿有實際生產量　③ 前年度（12/31前）已實收繳納權利金</p>
+        <p class="hint" style="margin-bottom:14px;">說明：生產區間採計 N（當年）－3 年 7 月至 N－2 年 6 月；權利金採計 N－3 下期至 N－2 上期。</p>
+
+        <div class="row">
+          <div class="field">
+            <label>礦業權者</label>
+            <input type="text" placeholder="請輸入礦業權者名稱">
+          </div>
+          <div class="field">
+            <label>礦區字號</label>
+            <input type="text" placeholder="請輸入礦區字號">
+          </div>
+          <div class="field">
+            <label>礦場名稱</label>
+            <input type="text" placeholder="請輸入礦場名稱">
+          </div>
+        </div>
+        <div class="actions" style="margin-bottom:14px;">
+          <button class="btn btn-outline">清除</button>
+          <button class="btn btn-primary">🔍 查詢</button>
+        </div>
+
+        <div class="row" style="align-items:center;margin-bottom:8px;">
+          <div class="field" style="max-width:160px;margin-bottom:0;">
+            <label style="margin-bottom:4px;">顯示筆數</label>
+            <select id="miningPageSize" onchange="renderMiningTable()">
+              <option value="10" selected>10</option>
+              <option value="20">20</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <p class="hint" style="margin-top:24px;">預設依礦區字號排序，顯示前 10 筆</p>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+        <table class="table-ui table-wide" id="miningTable">
           <thead>
-            <tr><th>礦業權者</th><th>礦區字號</th><th style="text-align:center;">已核定用地／井位</th><th style="text-align:center;">礦業簿是否有生產量</th><th>前年度實收權利金</th></tr>
+            <tr>
+              <th>礦業權者</th><th>礦區字號</th><th>礦場名稱</th><th>已核定用地／井位</th>
+              <th>礦業簿生產量</th><th>開徵時間</th><th>繳交日期</th><th>前年度實收權利金</th>
+            </tr>
           </thead>
           <tbody>
-            <tr><td>大成礦業股份有限公司</td><td>台濟採字第 0231 號</td><td class="check-cell">✔</td><td class="check-cell">✔</td><td>NT$ 1,860,000</td></tr>
-            <tr><td>新竹礦業開發有限公司</td><td>台濟採字第 0256 號</td><td class="check-cell">✔</td><td class="check-cell">✔</td><td>NT$ 1,297,500</td></tr>
-            <tr><td>合利石礦股份有限公司</td><td>台濟採字第 0305 號</td><td class="check-cell">✔</td><td class="check-cell">✔</td><td>NT$ 2,280,000</td></tr>
+            <tr>
+              <td>新竹礦業開發有限公司</td><td>台濟採字第 0198 號</td><td>新竹發展礦場</td><td>井位</td>
+              <td>
+                大理石(供交水泥用) 0.00000 公噸<br>
+                大理石(石材用) 0.00000 公噸<br>
+                白雲石 0.00000 公噸<br>
+                大理石(原料石) 0.00000 公噸
+                <span class="hint" style="display:block;margin-top:4px;">生產期間：112年07月至113年06月</span>
+              </td>
+              <td>113年下期</td><td style="color:var(--text-soft);">尚未繳交</td><td>NT$ 0</td>
+            </tr>
+            <tr>
+              <td>大成礦業股份有限公司</td><td>台濟採字第 0231 號</td><td>大成品礦場</td><td>礦業用地</td>
+              <td>
+                大理石(供交水泥用) 0.00000 公噸<br>
+                大理石(石材用) 0.00000 公噸<br>
+                白雲石 0.00000 公噸<br>
+                大理石(原料石) 4,978.41000 公噸
+                <span class="hint" style="display:block;margin-top:4px;">生產期間：112年07月至113年06月</span>
+              </td>
+              <td>113年下期</td><td>115-01-20</td><td>NT$ 1,860,000</td>
+            </tr>
+            <tr>
+              <td>新竹礦業開發有限公司</td><td>台濟採字第 0256 號</td><td>新竹礦場二號</td><td>礦業用地</td>
+              <td>
+                大理石(供交水泥用) 120.50000 公噸<br>
+                大理石(石材用) 860.32000 公噸<br>
+                白雲石 45.00000 公噸<br>
+                大理石(原料石) 2,150.60000 公噸
+                <span class="hint" style="display:block;margin-top:4px;">生產期間：112年07月至113年06月</span>
+              </td>
+              <td>113年下期</td><td>115-01-18</td><td>NT$ 1,297,500</td>
+            </tr>
+            <tr>
+              <td>合利石礦股份有限公司</td><td>台濟採字第 0305 號</td><td>合利石材礦場</td><td>礦業用地</td>
+              <td>
+                大理石(供交水泥用) 0.00000 公噸<br>
+                大理石(石材用) 3,420.75000 公噸<br>
+                白雲石 0.00000 公噸<br>
+                大理石(原料石) 610.20000 公噸
+                <span class="hint" style="display:block;margin-top:4px;">生產期間：112年07月至113年06月</span>
+              </td>
+              <td>113年下期</td><td>115-01-25</td><td>NT$ 2,280,000</td>
+            </tr>
           </tbody>
         </table>
+        </div>
+        <div class="actions" style="justify-content:space-between;margin-top:12px;">
+          <span class="hint">共 4 筆，顯示第 1–4 筆</span>
+          <div class="actions" style="margin:0;">
+            <button class="btn btn-outline btn-sm">上一頁</button>
+            <button class="btn btn-outline btn-sm">1</button>
+            <button class="btn btn-outline btn-sm">下一頁</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -305,7 +519,7 @@
       <div class="card-head">
         <h3>回饋範圍套疊圖台</h3>
         <div class="actions" style="margin:0;">
-          <button class="btn btn-outline btn-sm" onclick="saveMapConfig()">💾 儲存圖台設定</button>
+          <button class="btn btn-outline btn-sm" onclick="saveMapConfig()">💾 暫存</button>
           <span class="caret">▲</span>
         </div>
       </div>
@@ -351,42 +565,6 @@
           <!-- 右側控制面板 -->
           <div class="map-controls">
 
-            <!-- 套用已儲存設定 -->
-            <div class="ctrl-accordion">
-              <div class="ctrl-acc-head" onclick="toggleAcc('accSaved')">
-                <span style="width:36px;"></span>
-                <span>已儲存圖台設定</span>
-                <span class="acc-arrow" id="accSaved-arrow">▾</span>
-              </div>
-              <div class="ctrl-acc-body" id="accSaved" style="display:none;">
-                <div class="field">
-                  <label>選擇年度</label>
-                  <select id="savedYearSelect">
-                    <option>115年</option>
-                    <option>114年</option>
-                    <option>113年</option>
-                  </select>
-                </div>
-                <div class="parcel-list" id="savedConfigList">
-                  <div class="parcel-item">
-                    <div style="flex:1;">
-                      <div class="pname">115年度設定檔_20260817_143022</div>
-                      <div class="puse">建立人員：王小明</div>
-                    </div>
-                    <button class="btn btn-outline btn-sm" onclick="openSavedConfig('115年度設定檔_20260817_143022')">開啟</button>
-                  </div>
-                  <div class="parcel-item">
-                    <div style="flex:1;">
-                      <div class="pname">115年度設定檔_20260410_091503</div>
-                      <div class="puse">建立人員：陳美華</div>
-                    </div>
-                    <button class="btn btn-outline btn-sm" onclick="openSavedConfig('115年度設定檔_20260410_091503')">開啟</button>
-                  </div>
-                </div>
-                <div class="hint">檔案以「年度設定檔_儲存時間」命名，點選「開啟」可將圖層、環域參數及用地勾選狀態套用回圖台</div>
-              </div>
-            </div>
-
             <!-- 村里別 -->
             <div class="ctrl-accordion">
               <div class="ctrl-acc-head" onclick="toggleAcc('accVillage')">
@@ -395,16 +573,6 @@
                 <span class="acc-arrow" id="accVillage-arrow">▾</span>
               </div>
               <div class="ctrl-acc-body" id="accVillage" style="display:none;">
-                <div class="row" style="align-items:flex-end;margin-top:8px;">
-                  <div class="field" style="flex:1;">
-                    <label>回饋年度</label>
-                    <select id="villageYear">
-                      <option>115年</option>
-                      <option>114年</option>
-                      <option>113年</option>
-                    </select>
-                  </div>
-                </div>
                 <div class="field">
                   <label>圖資檔案</label>
                   <input type="text" placeholder="尚未選擇檔案（SHP／GeoJSON）" readonly>
@@ -414,23 +582,23 @@
                   <button class="btn btn-outline btn-sm">下載範本</button>
                 </div>
                 <p class="hint">目前生效版本：village_115.shp（115-04-01 15:02 上傳，王小明）</p>
-                <button class="btn btn-outline btn-sm" onclick="toggleHist('villageHist')">📜 查看年度歷程紀錄</button>
+                <button class="btn btn-outline btn-sm" onclick="toggleHist('villageHist')">📜 查看歷程紀錄</button>
                 <div id="villageHist" style="display:none;margin-top:10px;">
-                  <table>
+                  <table class="table-ui">
                     <thead>
-                      <tr><th>年度</th><th>檔案名稱</th><th>上傳人員</th><th>上傳時間</th><th>狀態</th></tr>
+                      <tr><th>檔案名稱</th><th>上傳人員</th><th>上傳時間</th><th>狀態</th></tr>
                     </thead>
                     <tbody>
                       <tr>
-                        <td><b>115年</b></td><td>village_115.shp</td><td>王小明</td><td>115-04-01 15:02</td>
+                        <td>village_115.shp</td><td>王小明</td><td>115-04-01 15:02</td>
                         <td><span class="tag tag-approved">現行</span></td>
                       </tr>
                       <tr>
-                        <td>114年</td><td>village_114.shp</td><td>陳美華</td><td>114-03-28 09:40</td>
+                        <td>village_115_v2.shp</td><td>陳美華</td><td>115-03-15 09:40</td>
                         <td><span class="tag tag-history">歷史</span></td>
                       </tr>
                       <tr>
-                        <td>113年</td><td>village_113.shp</td><td>陳美華</td><td>113-04-05 11:02</td>
+                        <td>village_115_v1.shp</td><td>陳美華</td><td>115-02-20 11:02</td>
                         <td><span class="tag tag-history">歷史</span></td>
                       </tr>
                     </tbody>
@@ -447,11 +615,8 @@
                 <span class="acc-arrow" id="accWell-arrow">▾</span>
               </div>
               <div class="ctrl-acc-body" id="accWell" style="display:none;">
-                <label style="margin-top:8px;">環域範圍調整</label>
-                <div class="range-row">
-                  <input type="range" min="500" max="3000" step="50" value="1200" oninput="document.getElementById('bufVal').textContent=this.value+' 公尺'">
-                  <span class="val" id="bufVal">1,200 公尺</span>
-                </div>
+                <label style="margin-top:8px;">環域範圍調整（公尺）</label>
+                <input type="number" value="1200" step="50" min="0">
                 <div class="hint">預設 1,200 公尺，可依個案需求調整後即時重繪環域</div>
 
                 <label style="margin-top:14px;">井位清單</label>
@@ -613,6 +778,9 @@
               </div>
             </div>
 
+            <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center;margin-top:4px;" onclick="confirmScope()">✅ 回饋範圍確認</button>
+            <p class="hint" style="margin-top:6px;">確認後將依目前圖層與勾選狀態，更新下方「回饋範圍確認結果」</p>
+
           </div>
         </div>
       </div>
@@ -623,109 +791,63 @@
       <div class="card-head">
         <h3>回饋範圍確認結果</h3>
         <div class="actions" style="margin:0;">
-          <button class="btn btn-outline btn-sm" onclick="toggleAcc('resultHist')">📜 已儲存紀錄</button>
-          <button class="btn btn-outline btn-sm" onclick="saveResult()">💾 儲存確認結果</button>
           <button class="btn btn-primary btn-sm">⬇ 匯出回饋範圍公告表</button>
         </div>
       </div>
       <div class="card-body" style="padding:0;">
-        <div id="resultHist" class="ctrl-acc-body" style="display:none;border-top:none;border-bottom:1px solid var(--border);">
-          <div class="parcel-list" id="resultHistList">
-            <div class="parcel-item">
-              <div style="flex:1;">
-                <div class="pname">回饋範圍確認結果_20260817_150210</div>
-                <div class="puse">建立人員：王小明</div>
-              </div>
-              <button class="btn btn-outline btn-sm" onclick="viewSavedResult('回饋範圍確認結果_20260817_150210')">👁 檢視</button>
-            </div>
-            <div class="parcel-item">
-              <div style="flex:1;">
-                <div class="pname">回饋範圍確認結果_20260410_093015</div>
-                <div class="puse">建立人員：陳美華</div>
-              </div>
-              <button class="btn btn-outline btn-sm" onclick="viewSavedResult('回饋範圍確認結果_20260410_093015')">👁 檢視</button>
-            </div>
-          </div>
-        </div>
-        <table>
+        <div class="table-scroll">
+        <table class="table-ui">
           <thead>
-            <tr><th>編號</th><th>縣市</th><th>鄉鎮市區</th><th>行政村(里)</th><th>納入礦業用地筆數</th><th>戶政機關之設籍名冊</th><th>回饋類別</th></tr>
+            <tr><th>編號</th><th>縣市</th><th>鄉鎮市區</th><th>行政村(里)</th><th>納入礦業用地筆數</th><th>回饋類別</th></tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td>新竹市</td><td>北區</td><td>曲溪里</td><td>3</td><td>5,949</td><td>第一類</td></tr>
-            <tr><td>2</td><td>新竹市</td><td>東區</td><td>明湖里、柴橋里</td><td>3</td><td>13,972</td><td>第一類</td></tr>
-            <tr><td>3</td><td>新竹市</td><td>東區</td><td>湖濱里、高峰里</td><td>2</td><td>9,076</td><td>第二類</td></tr>
-            <tr><td>4</td><td>新竹市</td><td>香山區</td><td>東香里、頂福里、香村里</td><td>2</td><td>4,629</td><td>第二類</td></tr>
-            <tr><td>5</td><td>新竹縣</td><td>關西鎮</td><td>金山里、東山里</td><td>4</td><td>1,390</td><td>第一類</td></tr>
-            <tr><td>6</td><td>台南市</td><td>官田區</td><td>官田里、隆田里、隆本里、渡拔里、東西庄里、二鎮里</td><td>4</td><td>4,200</td><td>第二類</td></tr>
+            <tr><td>1</td><td>新竹市</td><td>北區</td><td>曲溪里</td><td>3</td><td>第一類</td></tr>
+            <tr><td>2</td><td>新竹市</td><td>東區</td><td>明湖里、柴橋里</td><td>3</td><td>第一類</td></tr>
+            <tr><td>3</td><td>新竹市</td><td>東區</td><td>湖濱里、高峰里</td><td>2</td><td>第二類</td></tr>
+            <tr><td>4</td><td>新竹市</td><td>香山區</td><td>東香里、頂福里、香村里</td><td>2</td><td>第二類</td></tr>
+            <tr><td>5</td><td>新竹縣</td><td>關西鎮</td><td>金山里、東山里</td><td>4</td><td>第一類</td></tr>
+            <tr><td>6</td><td>台南市</td><td>官田區</td><td>官田里、隆田里、隆本里、渡拔里、東西庄里、二鎮里</td><td>4</td><td>第二類</td></tr>
           </tbody>
         </table>
       </div>
+    </div>
+
+    <div class="actions" style="justify-content:flex-end;margin-top:18px;">
+      <button class="btn btn-primary">下一步 →</button>
     </div>
   </section>
 
-  <!-- ---- 檢視已儲存結果 Modal ---- -->
-  <div class="modal-overlay" id="resultModal" onclick="if(event.target===this)closeResultModal()">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="resultModalTitle">回饋範圍確認結果</h3>
-        <button class="modal-close" onclick="closeResultModal()">✕</button>
-      </div>
-      <div class="modal-body">
-        <table>
-          <thead>
-            <tr><th>編號</th><th>縣市</th><th>鄉鎮市區</th><th>行政村(里)</th><th>納入礦業用地筆數</th><th>戶政機關之設籍名冊</th><th>回饋類別</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>1</td><td>新竹市</td><td>北區</td><td>曲溪里</td><td>3</td><td>5,949</td><td>第一類</td></tr>
-            <tr><td>2</td><td>新竹市</td><td>東區</td><td>明湖里、柴橋里</td><td>3</td><td>13,972</td><td>第一類</td></tr>
-            <tr><td>3</td><td>新竹市</td><td>東區</td><td>湖濱里、高峰里</td><td>2</td><td>9,076</td><td>第二類</td></tr>
-            <tr><td>4</td><td>新竹市</td><td>香山區</td><td>東香里、頂福里、香村里</td><td>2</td><td>4,629</td><td>第二類</td></tr>
-            <tr><td>5</td><td>新竹縣</td><td>關西鎮</td><td>金山里、東山里</td><td>4</td><td>1,390</td><td>第一類</td></tr>
-            <tr><td>6</td><td>台南市</td><td>官田區</td><td>官田里、隆田里、隆本里、渡拔里、東西庄里、二鎮里</td><td>4</td><td>4,200</td><td>第二類</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
   <!-- ============ TAB 2：回饋範圍公告（原設計） ============ -->
-  <section class="panel" id="t2">
+  <section class="panel workflow-page" id="t2">
     <div class="meta-bar">
       <span>回饋年度：<b>115年</b></span>
       <span>目前有效用地數量：<b>23 筆</b></span>
       <span>更新日期：<b>115-04-02 15:16:30</b></span>
     </div>
 
-    <div class="card">
-      <div class="card-head"><h3>查詢條件</h3><span class="caret">▲</span></div>
-      <div class="card-body">
+    <div class="query-section">
+      <div class="search-title">
+        <h3><span>查詢條件</span></h3>
+        <span class="caret-circle">▲</span>
+      </div>
+      <div class="search-box">
         <div class="row">
-          <div class="field">
+          <div class="field" style="margin-bottom:0;flex:2;">
             <label>關鍵字</label>
             <input type="text" placeholder="請輸入縣市、鄉鎮市、行政村(里)">
           </div>
-          <div class="field">
-            <label>回饋類別</label>
-            <select>
-              <option>全部</option>
-              <option>第一類</option>
-              <option>第二類</option>
-            </select>
-          </div>
         </div>
-        <div class="actions">
+        <div class="search-actions">
           <button class="btn btn-outline">清除</button>
-          <button class="btn btn-primary">🔍 查詢</button>
+          <button class="btn btn-primary">查詢</button>
         </div>
       </div>
     </div>
 
-    <button class="btn btn-green" style="margin-bottom:14px;">⬇ 回饋範圍村里範本下載</button>
+    <button class="btn btn-green btn-sm" style="margin-bottom:13px;">&#8681; 回饋範圍村里範本下載</button>
 
-    <div class="card">
-      <div class="card-body" style="padding:0;">
-        <table id="t2Table">
+    <div class="table-scroll">
+        <table class="bordered" id="t2Table">
           <thead>
             <tr>
               <th class="sortable" onclick="sortTable('t2Table',0,this)">編號<span class="sort-ic"></span></th>
@@ -734,19 +856,17 @@
               <th>行政村(里)</th>
               <th class="sortable" onclick="sortTable('t2Table',4,this)">礦業用地(井位)重複村(里)次數<span class="sort-ic"></span></th>
               <th class="sortable" onclick="sortTable('t2Table',5,this)">戶政機關之設籍名冊(A)<span class="sort-ic"></span></th>
-              <th class="sortable" onclick="sortTable('t2Table',6,this)">回饋類別<span class="sort-ic"></span></th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td>新竹市</td><td>北區</td><td>曲溪里</td><td>1</td><td>5,949</td><td>第一類</td></tr>
-            <tr><td>2</td><td>新竹市</td><td>東區</td><td>明湖里、柴橋里</td><td>1</td><td>13,972</td><td>第一類</td></tr>
-            <tr><td>3</td><td>新竹市</td><td>東區</td><td>湖濱里、高峰里</td><td>1</td><td>9,076</td><td>第二類</td></tr>
-            <tr><td>4</td><td>新竹縣</td><td>關西鎮</td><td>金山里、東山里</td><td>2</td><td>1,390</td><td>第一類</td></tr>
-            <tr><td>5</td><td>新竹市</td><td>香山區</td><td>東香里、頂福里、香村里</td><td>1</td><td>4,629</td><td>第二類</td></tr>
-            <tr><td>6</td><td>台南市</td><td>官田區</td><td>官田里、隆田里、隆本里、渡拔里、東西庄里、二鎮里</td><td>2</td><td>4,200</td><td>第二類</td></tr>
+            <tr><td>1</td><td>新竹市</td><td>北區</td><td>曲溪里</td><td>1</td><td>5,949</td></tr>
+            <tr><td>2</td><td>新竹市</td><td>東區</td><td>明湖里、柴橋里</td><td>1</td><td>13,972</td></tr>
+            <tr><td>3</td><td>新竹市</td><td>東區</td><td>湖濱里、高峰里</td><td>1</td><td>9,076</td></tr>
+            <tr><td>4</td><td>新竹縣</td><td>關西鎮</td><td>金山里、東山里</td><td>2</td><td>1,390</td></tr>
+            <tr><td>5</td><td>新竹市</td><td>香山區</td><td>東香里、頂福里、香村里</td><td>1</td><td>4,629</td></tr>
+            <tr><td>6</td><td>台南市</td><td>官田區</td><td>官田里、隆田里、隆本里、渡拔里、東西庄里、二鎮里</td><td>2</td><td>4,200</td></tr>
           </tbody>
         </table>
-      </div>
     </div>
   </section>
 
@@ -761,40 +881,73 @@
     <div class="card">
       <div class="card-head"><h3>試算條件</h3><span class="caret">▲</span></div>
       <div class="card-body">
-        <div class="row">
-          <div class="field">
-            <label>年度回饋總經額（元）</label>
-            <input type="number" value="82600000">
+
+        <div class="cf-list">
+          <div class="cf-row">
+            <span class="cf-label">115年度礦產權利金總額<span class="cf-sub">（年度回饋總經額）</span></span>
+            <span class="cf-value-wrap"><input type="number" class="cf-input" value="82600000"><span class="cf-unit">元</span></span>
           </div>
-          <div class="field">
-            <label>鄉鎮市區</label>
-            <select id="t3TownSelect" onchange="fillRegisterCount()">
-              <option value="5949">新竹市北區</option>
-              <option value="13972">新竹市東區（明湖里、柴橋里・第一類）</option>
-              <option value="9076">新竹市東區（湖濱里、高峰里・第二類）</option>
-              <option value="4629">新竹市香山區</option>
-              <option value="1390">新竹縣關西鎮</option>
-              <option value="4200">台南市官田區</option>
-            </select>
+          <div class="cf-row">
+            <span class="cf-label">提撥比例</span>
+            <span class="cf-value-wrap"><span class="cf-pill cf-readonly">50</span><span class="cf-unit">%</span></span>
           </div>
-          <div class="field">
-            <label>戶政機關之設籍名冊（A）</label>
-            <input type="number" id="t3RegisterCount" value="5949">
+          <div class="cf-row">
+            <span class="cf-label">本年度回饋金總額</span>
+            <span class="cf-value-wrap"><span class="cf-pill cf-computed">41,300,000</span><span class="cf-unit">元</span></span>
+          </div>
+          <div class="cf-row">
+            <span class="cf-label">回饋礦場總數</span>
+            <span class="cf-value-wrap"><span class="cf-pill cf-readonly">5</span><span class="cf-unit">場</span></span>
+          </div>
+          <div class="cf-row">
+            <span class="cf-label">礦業權(井位)所在鄉鎮市區總數</span>
+            <span class="cf-value-wrap"><span class="cf-pill cf-readonly">18</span><span class="cf-unit">區</span></span>
+          </div>
+          <div class="cf-row">
+            <span class="cf-label">地方政府回饋比率</span>
+            <span class="cf-value-wrap"><span class="cf-pill cf-readonly">15</span><span class="cf-unit">%</span></span>
+          </div>
+          <div class="cf-row">
+            <span class="cf-label">地方政府回饋金額（15%）</span>
+            <span class="cf-value-wrap"><span class="cf-pill cf-computed">6,195,000</span><span class="cf-unit">元</span></span>
+          </div>
+          <div class="cf-row">
+            <span class="cf-label">回饋金受領人回饋比率</span>
+            <span class="cf-value-wrap"><span class="cf-pill cf-readonly">85</span><span class="cf-unit">%</span></span>
+          </div>
+          <div class="cf-row">
+            <span class="cf-label">回饋金受領人總金額（85%）</span>
+            <span class="cf-value-wrap"><span class="cf-pill cf-computed">35,105,000</span><span class="cf-unit">元</span></span>
+          </div>
+          <div class="cf-row">
+            <span class="cf-label">定額回饋比率</span>
+            <span class="cf-value-wrap"><span class="cf-pill cf-readonly">80</span><span class="cf-unit">%</span></span>
+          </div>
+          <div class="cf-row">
+            <span class="cf-label">差額回饋比率</span>
+            <span class="cf-value-wrap"><span class="cf-pill cf-readonly">20</span><span class="cf-unit">%</span></span>
+          </div>
+          <div class="cf-row">
+            <span class="cf-label">第一類回饋比率</span>
+            <span class="cf-value-wrap"><span class="cf-pill cf-readonly">80</span><span class="cf-unit">%</span></span>
+          </div>
+          <div class="cf-row">
+            <span class="cf-label">第二類回饋比率</span>
+            <span class="cf-value-wrap"><span class="cf-pill cf-readonly">20</span><span class="cf-unit">%</span></span>
+          </div>
+          <div class="cf-row">
+            <span class="cf-label">回饋金受領人總數<span class="cf-sub">（戶政機關之設籍名冊）</span></span>
+            <span class="cf-value-wrap"><input type="number" class="cf-input" id="t3RegisterCount" value="39216"><span class="cf-unit">人</span></span>
           </div>
         </div>
-
-        <label style="margin-top:6px;">分配比率（依規定計算，不可編輯）</label>
-        <div class="ratio-grid">
-          <div class="ratio-item"><span class="rk">提撥比率</span><span class="rv">50%</span></div>
-          <div class="ratio-item"><span class="rk">公所分配比率</span><span class="rv">15%</span></div>
-          <div class="ratio-item"><span class="rk">回饋金受領人比率</span><span class="rv">85%</span></div>
-          <div class="ratio-item"><span class="rk">定額回饋比率</span><span class="rv">80%</span></div>
-          <div class="ratio-item"><span class="rk">加權回饋比率</span><span class="rv">20%</span></div>
-          <div class="ratio-item"><span class="rk">第一類回饋比率</span><span class="rv">80%</span></div>
-          <div class="ratio-item"><span class="rk">第二類回饋比率</span><span class="rv">20%</span></div>
+        <div class="cf-source-note">
+          <span class="tag tag-approved">API 自動同步</span>
+          <span>資料來源：戶政系統介接</span>
+          <span>最後同步時間：115-08-17 09:00</span>
+          <button class="btn btn-outline btn-sm" style="margin-left:auto;">🔄 重新同步</button>
         </div>
 
-        <div class="actions">
+        <div class="actions" style="margin-top:16px;">
           <button class="btn btn-outline">重新輸入</button>
           <button class="btn btn-primary">🧮 開始試算</button>
         </div>
@@ -840,7 +993,8 @@
           </div>
         </div>
 
-        <table>
+        <div class="table-scroll">
+        <table class="table-ui table-wide">
           <thead>
             <tr><th>縣市</th><th>鄉鎮市區</th><th>村里</th><th>戶政機關之設籍名冊</th><th>回饋類別</th><th>公所分配金額</th><th>受領人每人平均可分配金額</th><th>行政區總回饋金額</th></tr>
           </thead>
@@ -853,67 +1007,131 @@
             <tr><td>台南市</td><td>官田區</td><td>官田里、隆田里、隆本里、渡拔里、東西庄里、二鎮里</td><td>4,200</td><td>第二類</td><td>NT$ 69,180</td><td>NT$ 15.2</td><td>NT$ 197,300</td></tr>
           </tbody>
         </table>
+        </div>
         <p class="hint" style="margin-top:12px;">試算結果依上方輸入之年度回饋總經額與設籍名冊，套用「試算公式說明」中之核算公式計算，僅供試算參考</p>
       </div>
     </div>
   </section>
 
   <!-- ============ TAB 4：回饋金受領人名冊上傳 ============ -->
-  <section class="panel" id="t4">
+  <section class="panel workflow-page" id="t4">
     <div class="meta-bar">
       <span>回饋年度：<b>115年</b></span>
-      <span>名冊狀態：<b style="color:#1f8a53">部分已上傳</b></span>
+      <span>名冊狀態：<b style="color:#c9822a">部分待確認</b></span>
+      <span>第一類：<b>3 區（已上傳 2）</b></span>
+      <span>第二類：<b>3 區（已上傳 1）</b></span>
+      <span>更新日期：<b>115-04-10 10:25</b></span>
     </div>
 
-    <div class="card">
-      <div class="card-head"><h3>回饋金受領人名冊上傳</h3></div>
-      <div class="card-body" style="padding:0;">
-        <table>
-          <thead>
-            <tr><th>縣市</th><th>鄉鎮市區</th><th>行政村(里)</th><th>回饋類別</th><th>目前名冊檔案</th><th>名冊檔案上傳</th></tr>
-          </thead>
-          <tbody>
+    <div class="query-section">
+        <div class="search-title">
+          <h3><span>查詢條件</span></h3>
+          <span class="caret-circle" onclick="toggleSearch()">▲</span>
+        </div>
+        <div class="search-box" id="t4SearchBox">
+          <div class="row">
+            <div class="field" style="margin-bottom:0;flex:2;">
+              <label>關鍵字</label>
+              <input type="text" placeholder="請輸入縣市、鄉鎮市、行政村(里)">
+            </div>
+            <div class="field" style="margin-bottom:0;max-width:200px;">
+              <label>回饋類別</label>
+              <select id="t4CatFilter" onchange="filterByCategory()">
+                <option value="all">全部</option>
+                <option value="1">第一類</option>
+                <option value="2">第二類</option>
+              </select>
+            </div>
+          </div>
+          <div class="search-actions">
+            <button class="btn btn-outline">清除</button>
+            <button class="btn btn-primary">查詢</button>
+          </div>
+        </div>
+    </div>
+
+    <div class="roster-tools">
+      <div class="roster-title">回饋金受領人名冊</div>
+      <button class="btn btn-sm">&#8681; 第一類名冊範本下載</button>
+      <button class="btn btn-sm">&#8681; 第二類名冊範本下載</button>
+    </div>
+    <div class="table-scroll">
+      <table class="bordered" id="t4Table">
+        <thead>
+          <tr>
+            <th class="col-no">編號</th><th>縣市</th><th>鄉鎮市</th><th>行政村(里)</th>
+            <th class="col-cat">回饋類別</th>
+            <th class="col-num">戶政機關之設籍名冊人數</th>
+            <th class="col-num">公所確認後名冊人數</th>
+            <th class="col-file">名冊檔案</th>
+            <th class="col-status">狀態</th><th>功能</th>
+          </tr>
+        </thead>
+        <tbody>
             <tr>
-              <td>新竹市</td><td>北區</td><td>曲溪里</td>
-              <td><span class="tag tag-approved">第一類</span></td>
-              <td>first_class_beiqu_115.xlsx（115-04-10 10:20）</td>
-              <td><div class="row" style="gap:8px;margin:0;"><input type="text" placeholder="選擇檔案" readonly style="min-width:120px;"><button class="btn btn-primary btn-sm">上傳</button></div></td>
+              <td class="col-no">1</td><td>台南市</td><td>官田區</td><td>官田里、隆田里、隆本里、渡拔里、東西庄里、二鎮里</td>
+              <td class="col-cat"><span class="tag tag-buffer">第二類</span></td>
+              <td class="col-num">4,200</td><td class="col-num">--</td>
+              <td class="col-file"><span style="color:var(--text-soft);">尚未上傳</span></td>
+              <td class="col-status"><span class="status-pending">待確認</span></td>
+              <td><div class="fn-cell"><button class="btn-fn">⬇ 下載</button><button class="btn-fn btn-fn-primary">⬆ 上傳</button></div></td>
             </tr>
             <tr>
-              <td>新竹市</td><td>東區</td><td>明湖里、柴橋里</td>
-              <td><span class="tag tag-approved">第一類</span></td>
-              <td>first_class_dongqu_115.xlsx（115-04-10 10:22）</td>
-              <td><div class="row" style="gap:8px;margin:0;"><input type="text" placeholder="選擇檔案" readonly style="min-width:120px;"><button class="btn btn-primary btn-sm">上傳</button></div></td>
+              <td class="col-no">2</td><td>新竹市</td><td>北區</td><td>曲溪里</td>
+              <td class="col-cat"><span class="tag tag-approved">第一類</span></td>
+              <td class="col-num">5,949</td><td class="col-num">5,949</td>
+              <td class="col-file"><div class="file-cell"><span class="fn">first_class_beiqu_115.xlsx</span><span class="ft">115-04-10 10:20</span></div></td>
+              <td class="col-status"><span class="status-done">已上傳</span></td>
+              <td><div class="fn-cell"><button class="btn-fn">⬇ 下載</button><button class="btn-fn">👁 檢視</button><button class="btn-fn">⬆ 重新上傳</button></div></td>
             </tr>
             <tr>
-              <td>新竹市</td><td>東區</td><td>湖濱里、高峰里</td>
-              <td><span class="tag tag-buffer">第二類</span></td>
-              <td style="color:var(--text-soft);">尚未上傳</td>
-              <td><div class="row" style="gap:8px;margin:0;"><input type="text" placeholder="選擇檔案" readonly style="min-width:120px;"><button class="btn btn-primary btn-sm">上傳</button></div></td>
+              <td class="col-no">3</td><td>新竹市</td><td>東區</td><td>明湖里、柴橋里</td>
+              <td class="col-cat"><span class="tag tag-approved">第一類</span></td>
+              <td class="col-num">13,972</td><td class="col-num">13,972</td>
+              <td class="col-file"><div class="file-cell"><span class="fn">first_class_dongqu_115.xlsx</span><span class="ft">115-04-10 10:22</span></div></td>
+              <td class="col-status"><span class="status-done">已上傳</span></td>
+              <td><div class="fn-cell"><button class="btn-fn">⬇ 下載</button><button class="btn-fn">👁 檢視</button><button class="btn-fn">⬆ 重新上傳</button></div></td>
             </tr>
             <tr>
-              <td>新竹縣</td><td>關西鎮</td><td>金山里、東山里</td>
-              <td><span class="tag tag-approved">第一類</span></td>
-              <td style="color:var(--text-soft);">尚未上傳</td>
-              <td><div class="row" style="gap:8px;margin:0;"><input type="text" placeholder="選擇檔案" readonly style="min-width:120px;"><button class="btn btn-primary btn-sm">上傳</button></div></td>
+              <td class="col-no">4</td><td>新竹市</td><td>東區</td><td>湖濱里、高峰里</td>
+              <td class="col-cat"><span class="tag tag-buffer">第二類</span></td>
+              <td class="col-num">9,076</td><td class="col-num">--</td>
+              <td class="col-file"><span style="color:var(--text-soft);">尚未上傳</span></td>
+              <td class="col-status"><span class="status-pending">待確認</span></td>
+              <td><div class="fn-cell"><button class="btn-fn">⬇ 下載</button><button class="btn-fn btn-fn-primary">⬆ 上傳</button></div></td>
             </tr>
             <tr>
-              <td>新竹市</td><td>香山區</td><td>東香里、頂福里、香村里</td>
-              <td><span class="tag tag-buffer">第二類</span></td>
-              <td>second_class_xiangshan_115.xlsx（115-04-10 10:25）</td>
-              <td><div class="row" style="gap:8px;margin:0;"><input type="text" placeholder="選擇檔案" readonly style="min-width:120px;"><button class="btn btn-primary btn-sm">上傳</button></div></td>
+              <td class="col-no">5</td><td>新竹市</td><td>香山區</td><td>東香里、頂福里、香村里</td>
+              <td class="col-cat"><span class="tag tag-buffer">第二類</span></td>
+              <td class="col-num">4,629</td><td class="col-num">4,629</td>
+              <td class="col-file"><div class="file-cell"><span class="fn">second_class_xiangshan_115.xlsx</span><span class="ft">115-04-10 10:25</span></div></td>
+              <td class="col-status"><span class="status-done">已上傳</span></td>
+              <td><div class="fn-cell"><button class="btn-fn">⬇ 下載</button><button class="btn-fn">👁 檢視</button><button class="btn-fn">⬆ 重新上傳</button></div></td>
             </tr>
             <tr>
-              <td>台南市</td><td>官田區</td><td>官田里、隆田里、隆本里、渡拔里、東西庄里、二鎮里</td>
-              <td><span class="tag tag-buffer">第二類</span></td>
-              <td style="color:var(--text-soft);">尚未上傳</td>
-              <td><div class="row" style="gap:8px;margin:0;"><input type="text" placeholder="選擇檔案" readonly style="min-width:120px;"><button class="btn btn-primary btn-sm">上傳</button></div></td>
+              <td class="col-no">6</td><td>新竹縣</td><td>關西鎮</td><td>金山里、東山里</td>
+              <td class="col-cat"><span class="tag tag-approved">第一類</span></td>
+              <td class="col-num">1,390</td><td class="col-num">--</td>
+              <td class="col-file"><span style="color:var(--text-soft);">尚未上傳</span></td>
+              <td class="col-status"><span class="status-pending">待確認</span></td>
+              <td><div class="fn-cell"><button class="btn-fn">⬇ 下載</button><button class="btn-fn btn-fn-primary">⬆ 上傳</button></div></td>
             </tr>
           </tbody>
         </table>
+        </div>
+      </div>
+
+    <div class="roster-footer">
+      <div>
+        <button class="btn btn-green btn-sm">批次上傳名冊</button>
+        <p class="hint">名冊須依回饋類別分別上傳，第一類與第二類請使用各自範本；支援 .xlsx／.csv，單檔上限 10 MB。</p>
+      </div>
+      <div class="actions" style="margin:0;">
+        <button class="btn btn-outline btn-sm">上一頁</button>
+        <button class="btn btn-outline btn-sm">1</button>
+        <button class="btn btn-outline btn-sm">下一頁</button>
       </div>
     </div>
-    <button class="btn btn-outline btn-sm" style="margin-top:12px;">下載名冊範本</button>
   </section>
   <section class="panel" id="t5">
     <div class="placeholder-panel"><div class="ic">💰</div>核算回饋金額（維持原有作業流程）</div>
@@ -928,6 +1146,22 @@
 </div>
 
 <script>
+  function filterByCategory(){
+    const val = document.getElementById('t4CatFilter').value;
+    document.querySelectorAll('#t4Table tbody tr').forEach(tr=>{
+      const cat = tr.querySelector('.col-cat').textContent.trim();
+      const match = val === 'all'
+        || (val === '1' && cat === '第一類')
+        || (val === '2' && cat === '第二類');
+      tr.style.display = match ? '' : 'none';
+    });
+  }
+
+  function toggleSearch(){
+    const el = document.getElementById('t4SearchBox');
+    el.style.display = (el.style.display === 'none') ? 'block' : 'none';
+  }
+
   function toggleHist(id){
     const el = document.getElementById(id);
     el.style.display = (el.style.display === 'none') ? 'block' : 'none';
@@ -950,42 +1184,15 @@
   }
 
   function saveMapConfig(){
-    const now = new Date();
-    const pad = n => String(n).padStart(2,'0');
-    const stamp = `115年度設定檔_${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
-    const list = document.getElementById('savedConfigList');
-    const item = document.createElement('div');
-    item.className = 'parcel-item';
-    item.innerHTML = `<div style="flex:1;"><div class="pname">${stamp}</div><div class="puse">建立人員：王小明</div></div>
-      <button class="btn btn-outline btn-sm" onclick="openSavedConfig('${stamp}')">開啟</button>`;
-    list.insertBefore(item, list.firstChild);
-    alert(`已將目前圖層、環域參數及礦業用地勾選狀態，儲存為「${stamp}」，可於左側「套用已儲存設定」開啟。`);
+    alert('已將目前圖層、環域參數及礦業用地勾選狀態暫存，離開頁面前系統將保留本次設定。');
   }
 
-  function openSavedConfig(name){
-    alert(`已套用「${name}」的圖層、環域參數及礦業用地勾選狀態至目前圖台。`);
+  function confirmScope(){
+    alert('已依目前圖台設定完成回饋範圍確認，「回饋範圍確認結果」已更新。');
   }
 
-  function saveResult(){
-    const now = new Date();
-    const pad = n => String(n).padStart(2,'0');
-    const stamp = `回饋範圍確認結果_${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
-    const list = document.getElementById('resultHistList');
-    const item = document.createElement('div');
-    item.className = 'parcel-item';
-    item.innerHTML = `<div style="flex:1;"><div class="pname">${stamp}</div><div class="puse">建立人員：王小明</div></div>
-      <button class="btn btn-outline btn-sm" onclick="viewSavedResult('${stamp}')">👁 檢視</button>`;
-    list.insertBefore(item, list.firstChild);
-    alert(`已儲存本次回饋範圍確認結果為「${stamp}」，可於上方「📜 已儲存紀錄」查詢。`);
-  }
-
-  function viewSavedResult(name){
-    document.getElementById('resultModalTitle').textContent = name;
-    document.getElementById('resultModal').classList.add('open');
-  }
-
-  function closeResultModal(){
-    document.getElementById('resultModal').classList.remove('open');
+  function renderMiningTable(){
+    // 顯示筆數切換（示意，實際應重新請求資料）
   }
 
   function fillRegisterCount(){
@@ -1025,6 +1232,7 @@
       document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
       tab.classList.add('active');
       document.getElementById(tab.dataset.tab).classList.add('active');
+      document.getElementById('currentPageTitle').textContent = tab.textContent.trim();
     });
   });
 </script>
