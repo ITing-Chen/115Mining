@@ -337,9 +337,6 @@
   table.bordered tbody tr:hover td,table.table-ui tbody tr:hover td{background:#f5fbfc;}
   .col-no{width:56px;text-align:center;}
   .col-num{width:170px;text-align:right;font-variant-numeric:tabular-nums;}
-  .col-status{width:90px;}
-  .status-pending{color:var(--amber);font-weight:700;}
-  .status-done{color:#1f8a53;font-weight:700;}
   .fn-cell{display:flex;gap:8px;flex-wrap:wrap;}
   .btn-fn{
     display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:4px;
@@ -348,12 +345,8 @@
   }
   .btn-fn:hover{background:#eaf3f7;}
   .col-cat{width:92px;text-align:center;}
-  .col-file{min-width:190px;}
   .btn-fn-primary{background:var(--blue);color:#fff;border-color:var(--blue);}
   .btn-fn-primary:hover{background:var(--blue-dark);color:#fff;}
-  .file-cell{display:flex;flex-direction:column;gap:2px;}
-  .file-cell .fn{font-weight:700;color:var(--text);word-break:break-all;font-size:12.5px;}
-  .file-cell .ft{font-size:11.5px;color:var(--text-soft);}
 
   @media (max-width:800px){
     .system-bar{padding:0 12px;}.breadcrumb{overflow:hidden;text-overflow:ellipsis;}.simple-mode{display:none;}
@@ -1055,8 +1048,7 @@
             <th class="col-cat">回饋類別</th>
             <th class="col-num">戶政機關之設籍名冊人數</th>
             <th class="col-num">公所確認後名冊人數</th>
-            <th class="col-file">名冊檔案</th>
-            <th class="col-status">狀態</th><th>功能</th>
+            <th>功能</th>
           </tr>
         </thead>
         <tbody>
@@ -1064,48 +1056,36 @@
               <td class="col-no">1</td><td>台南市</td><td>官田區</td><td>官田里、隆田里、隆本里、渡拔里、東西庄里、二鎮里</td>
               <td class="col-cat"><span class="tag tag-buffer">第二類</span></td>
               <td class="col-num">4,200</td><td class="col-num">--</td>
-              <td class="col-file"><span style="color:var(--text-soft);">尚未上傳</span></td>
-              <td class="col-status"><span class="status-pending">待確認</span></td>
               <td><div class="fn-cell"><button class="btn-fn">⬇ 下載</button><button class="btn-fn btn-fn-primary">⬆ 上傳</button></div></td>
             </tr>
             <tr>
               <td class="col-no">2</td><td>新竹市</td><td>北區</td><td>曲溪里</td>
               <td class="col-cat"><span class="tag tag-approved">第一類</span></td>
               <td class="col-num">5,949</td><td class="col-num">5,949</td>
-              <td class="col-file"><div class="file-cell"><span class="fn">first_class_beiqu_115.xlsx</span><span class="ft">115-04-10 10:20</span></div></td>
-              <td class="col-status"><span class="status-done">已上傳</span></td>
               <td><div class="fn-cell"><button class="btn-fn">⬇ 下載</button><button class="btn-fn">👁 檢視</button><button class="btn-fn">⬆ 重新上傳</button></div></td>
             </tr>
             <tr>
               <td class="col-no">3</td><td>新竹市</td><td>東區</td><td>明湖里、柴橋里</td>
               <td class="col-cat"><span class="tag tag-approved">第一類</span></td>
               <td class="col-num">13,972</td><td class="col-num">13,972</td>
-              <td class="col-file"><div class="file-cell"><span class="fn">first_class_dongqu_115.xlsx</span><span class="ft">115-04-10 10:22</span></div></td>
-              <td class="col-status"><span class="status-done">已上傳</span></td>
               <td><div class="fn-cell"><button class="btn-fn">⬇ 下載</button><button class="btn-fn">👁 檢視</button><button class="btn-fn">⬆ 重新上傳</button></div></td>
             </tr>
             <tr>
               <td class="col-no">4</td><td>新竹市</td><td>東區</td><td>湖濱里、高峰里</td>
               <td class="col-cat"><span class="tag tag-buffer">第二類</span></td>
               <td class="col-num">9,076</td><td class="col-num">--</td>
-              <td class="col-file"><span style="color:var(--text-soft);">尚未上傳</span></td>
-              <td class="col-status"><span class="status-pending">待確認</span></td>
               <td><div class="fn-cell"><button class="btn-fn">⬇ 下載</button><button class="btn-fn btn-fn-primary">⬆ 上傳</button></div></td>
             </tr>
             <tr>
               <td class="col-no">5</td><td>新竹市</td><td>香山區</td><td>東香里、頂福里、香村里</td>
               <td class="col-cat"><span class="tag tag-buffer">第二類</span></td>
               <td class="col-num">4,629</td><td class="col-num">4,629</td>
-              <td class="col-file"><div class="file-cell"><span class="fn">second_class_xiangshan_115.xlsx</span><span class="ft">115-04-10 10:25</span></div></td>
-              <td class="col-status"><span class="status-done">已上傳</span></td>
               <td><div class="fn-cell"><button class="btn-fn">⬇ 下載</button><button class="btn-fn">👁 檢視</button><button class="btn-fn">⬆ 重新上傳</button></div></td>
             </tr>
             <tr>
               <td class="col-no">6</td><td>新竹縣</td><td>關西鎮</td><td>金山里、東山里</td>
               <td class="col-cat"><span class="tag tag-approved">第一類</span></td>
               <td class="col-num">1,390</td><td class="col-num">--</td>
-              <td class="col-file"><span style="color:var(--text-soft);">尚未上傳</span></td>
-              <td class="col-status"><span class="status-pending">待確認</span></td>
               <td><div class="fn-cell"><button class="btn-fn">⬇ 下載</button><button class="btn-fn btn-fn-primary">⬆ 上傳</button></div></td>
             </tr>
           </tbody>
