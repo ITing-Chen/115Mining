@@ -352,6 +352,7 @@
   .btn-fn-primary{background:var(--blue);color:#fff;border-color:var(--blue);}
   .btn-fn-primary:hover{background:var(--blue-dark);color:#fff;}
   .file-cell{display:flex;flex-direction:column;gap:2px;}
+  .file-cell{display:flex;flex-direction:column;gap:2px;}
   .file-cell .fn{font-weight:700;color:var(--text);word-break:break-all;font-size:12.5px;}
   .file-cell .ft{font-size:11.5px;color:var(--text-soft);}
   .roster-footer{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:13px;}
@@ -510,6 +511,7 @@
             <button class="btn btn-outline btn-sm">1</button>
             <button class="btn btn-outline btn-sm">下一頁</button>
           </div>
+      </div>
         </div>
       </div>
     </div>
@@ -856,15 +858,16 @@
               <th>行政村(里)</th>
               <th class="sortable" onclick="sortTable('t2Table',4,this)">礦業用地(井位)重複村(里)次數<span class="sort-ic"></span></th>
               <th class="sortable" onclick="sortTable('t2Table',5,this)">戶政機關之設籍名冊(A)<span class="sort-ic"></span></th>
+              <th class="sortable" onclick="sortTable('t2Table',6,this)">回饋類別<span class="sort-ic"></span></th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td>新竹市</td><td>北區</td><td>曲溪里</td><td>1</td><td>5,949</td></tr>
-            <tr><td>2</td><td>新竹市</td><td>東區</td><td>明湖里、柴橋里</td><td>1</td><td>13,972</td></tr>
-            <tr><td>3</td><td>新竹市</td><td>東區</td><td>湖濱里、高峰里</td><td>1</td><td>9,076</td></tr>
-            <tr><td>4</td><td>新竹縣</td><td>關西鎮</td><td>金山里、東山里</td><td>2</td><td>1,390</td></tr>
-            <tr><td>5</td><td>新竹市</td><td>香山區</td><td>東香里、頂福里、香村里</td><td>1</td><td>4,629</td></tr>
-            <tr><td>6</td><td>台南市</td><td>官田區</td><td>官田里、隆田里、隆本里、渡拔里、東西庄里、二鎮里</td><td>2</td><td>4,200</td></tr>
+            <tr><td>1</td><td>新竹市</td><td>北區</td><td>曲溪里</td><td>1</td><td>5,949</td><td>第一類</td></tr>
+            <tr><td>2</td><td>新竹市</td><td>東區</td><td>明湖里、柴橋里</td><td>1</td><td>13,972</td><td>第一類</td></tr>
+            <tr><td>3</td><td>新竹市</td><td>東區</td><td>湖濱里、高峰里</td><td>1</td><td>9,076</td><td>第二類</td></tr>
+            <tr><td>4</td><td>新竹縣</td><td>關西鎮</td><td>金山里、東山里</td><td>2</td><td>1,390</td><td>第一類</td></tr>
+            <tr><td>5</td><td>新竹市</td><td>香山區</td><td>東香里、頂福里、香村里</td><td>1</td><td>4,629</td><td>第二類</td></tr>
+            <tr><td>6</td><td>台南市</td><td>官田區</td><td>官田里、隆田里、隆本里、渡拔里、東西庄里、二鎮里</td><td>2</td><td>4,200</td><td>第二類</td></tr>
           </tbody>
         </table>
     </div>
@@ -1054,6 +1057,7 @@
       <div class="roster-title">回饋金受領人名冊</div>
       <button class="btn btn-sm">&#8681; 第一類名冊範本下載</button>
       <button class="btn btn-sm">&#8681; 第二類名冊範本下載</button>
+      <button class="btn btn-sm">&#8679; 批次上傳名冊</button>
     </div>
     <div class="table-scroll">
       <table class="bordered" id="t4Table">
@@ -1120,6 +1124,7 @@
         </table>
         </div>
       </div>
+    </div>
 
     <div class="roster-footer">
       <div>
@@ -1132,6 +1137,7 @@
         <button class="btn btn-outline btn-sm">下一頁</button>
       </div>
     </div>
+  </section>
   </section>
   <section class="panel" id="t5">
     <div class="placeholder-panel"><div class="ic">💰</div>核算回饋金額（維持原有作業流程）</div>
