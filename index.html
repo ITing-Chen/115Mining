@@ -281,6 +281,8 @@
   }
   .cf-row:last-child{border-bottom:none;}
   .cf-label{font-size:13px;color:var(--text);min-width:260px;}
+  .cf-label-with-action{display:flex;flex-direction:column;align-items:flex-start;gap:7px;}
+  .cf-detail-btn{padding:4px 9px;font-size:12px;}
   .cf-sub{color:var(--text-soft);font-size:12px;font-weight:400;}
   .cf-value-wrap{display:flex;align-items:center;gap:6px;}
   .cf-unit{font-size:12px;color:var(--text-soft);white-space:nowrap;}
@@ -300,6 +302,10 @@
     margin-top:12px;padding-top:12px;border-top:1px solid #eef1f2;
     font-size:12px;color:var(--text-soft);
   }
+  .register-detail{display:none;flex:0 0 100%;margin-top:4px;overflow-x:auto;}
+  .register-detail.open{display:block;}
+  .register-detail table{min-width:720px;}
+  .register-detail tfoot td{background:#f3fafc;color:#006b93;font-weight:700;}
 
   /* ---------- Tab 4 : 名冊查詢與上傳 ---------- */
   .workflow-page{background:#fff;}
@@ -869,7 +875,7 @@
         <div class="cf-list">
           <div class="cf-row">
             <span class="cf-label">115年度礦產權利金總額<span class="cf-sub">（年度回饋總經額）</span></span>
-            <span class="cf-value-wrap"><input type="number" class="cf-input" value="82600000"><span class="cf-unit">元</span></span>
+            <span class="cf-value-wrap"><input type="number" class="cf-input" value="100000000"><span class="cf-unit">元</span></span>
           </div>
           <div class="cf-row">
             <span class="cf-label">提撥比例</span>
@@ -877,7 +883,7 @@
           </div>
           <div class="cf-row">
             <span class="cf-label">本年度回饋金總額</span>
-            <span class="cf-value-wrap"><span class="cf-pill cf-computed">41,300,000</span><span class="cf-unit">元</span></span>
+            <span class="cf-value-wrap"><span class="cf-pill cf-computed">50,000,000</span><span class="cf-unit">元</span></span>
           </div>
           <div class="cf-row">
             <span class="cf-label">回饋礦場總數</span>
@@ -893,7 +899,7 @@
           </div>
           <div class="cf-row">
             <span class="cf-label">地方政府回饋金額（15%）</span>
-            <span class="cf-value-wrap"><span class="cf-pill cf-computed">6,195,000</span><span class="cf-unit">元</span></span>
+            <span class="cf-value-wrap"><span class="cf-pill cf-computed">7,500,000</span><span class="cf-unit">元</span></span>
           </div>
           <div class="cf-row">
             <span class="cf-label">回饋金受領人回饋比率</span>
@@ -901,7 +907,7 @@
           </div>
           <div class="cf-row">
             <span class="cf-label">回饋金受領人總金額（85%）</span>
-            <span class="cf-value-wrap"><span class="cf-pill cf-computed">35,105,000</span><span class="cf-unit">元</span></span>
+            <span class="cf-value-wrap"><span class="cf-pill cf-computed">42,500,000</span><span class="cf-unit">元</span></span>
           </div>
           <div class="cf-row">
             <span class="cf-label">定額回饋比率</span>
@@ -920,8 +926,35 @@
             <span class="cf-value-wrap"><span class="cf-pill cf-readonly">20</span><span class="cf-unit">%</span></span>
           </div>
           <div class="cf-row">
-            <span class="cf-label">回饋金受領人總數<span class="cf-sub">（戶政機關之設籍名冊）</span></span>
+            <span class="cf-label cf-label-with-action">
+              <span>回饋金受領人總數<span class="cf-sub">（戶政機關之設籍名冊）</span></span>
+              <button type="button" class="btn btn-outline btn-sm cf-detail-btn" onclick="toggleRegisterDetail(this)">查看村里設籍人數清單</button>
+            </span>
             <span class="cf-value-wrap"><input type="number" class="cf-input" id="t3RegisterCount" value="39216"><span class="cf-unit">人</span></span>
+            <div class="register-detail" id="registerDetail">
+              <table class="table-ui">
+                <thead><tr><th>縣市</th><th>鄉鎮市區</th><th>行政村(里)</th><th>回饋類別</th><th>設籍人數</th></tr></thead>
+                <tbody>
+                  <tr><td>新竹市</td><td>北區</td><td>曲溪里</td><td>第一類</td><td>5,949</td></tr>
+                  <tr><td>新竹市</td><td>東區</td><td>明湖里</td><td>第一類</td><td>8,000</td></tr>
+                  <tr><td>新竹市</td><td>東區</td><td>柴橋里</td><td>第一類</td><td>5,972</td></tr>
+                  <tr><td>新竹市</td><td>東區</td><td>湖濱里</td><td>第二類</td><td>5,000</td></tr>
+                  <tr><td>新竹市</td><td>東區</td><td>高峰里</td><td>第二類</td><td>4,076</td></tr>
+                  <tr><td>新竹市</td><td>香山區</td><td>東香里</td><td>第二類</td><td>1,600</td></tr>
+                  <tr><td>新竹市</td><td>香山區</td><td>頂福里</td><td>第二類</td><td>1,500</td></tr>
+                  <tr><td>新竹市</td><td>香山區</td><td>香村里</td><td>第二類</td><td>1,529</td></tr>
+                  <tr><td>新竹縣</td><td>關西鎮</td><td>金山里</td><td>第一類</td><td>700</td></tr>
+                  <tr><td>新竹縣</td><td>關西鎮</td><td>東山里</td><td>第一類</td><td>690</td></tr>
+                  <tr><td>台南市</td><td>官田區</td><td>官田里</td><td>第二類</td><td>700</td></tr>
+                  <tr><td>台南市</td><td>官田區</td><td>隆田里</td><td>第二類</td><td>850</td></tr>
+                  <tr><td>台南市</td><td>官田區</td><td>隆本里</td><td>第二類</td><td>750</td></tr>
+                  <tr><td>台南市</td><td>官田區</td><td>渡拔里</td><td>第二類</td><td>600</td></tr>
+                  <tr><td>台南市</td><td>官田區</td><td>東西庄里</td><td>第二類</td><td>650</td></tr>
+                  <tr><td>台南市</td><td>官田區</td><td>二鎮里</td><td>第二類</td><td>650</td></tr>
+                </tbody>
+                <tfoot><tr><td colspan="4">合計</td><td>39,216</td></tr></tfoot>
+              </table>
+            </div>
           </div>
         </div>
         <div class="cf-source-note">
@@ -983,12 +1016,12 @@
             <tr><th>縣市</th><th>鄉鎮市區</th><th>村里</th><th>戶政機關之設籍名冊</th><th>回饋類別</th><th>公所分配金額</th><th>受領人每人平均可分配金額</th><th>行政區總回饋金額</th></tr>
           </thead>
           <tbody>
-            <tr><td>新竹市</td><td>北區</td><td>曲溪里</td><td>5,949</td><td>第一類</td><td>NT$ 61,950</td><td>NT$ 28.4</td><td>NT$ 231,000</td></tr>
-            <tr><td>新竹市</td><td>東區</td><td>明湖里、柴橋里</td><td>13,972</td><td>第一類</td><td>NT$ 44,850</td><td>NT$ 32.8</td><td>NT$ 492,200</td></tr>
-            <tr><td>新竹市</td><td>東區</td><td>湖濱里、高峰里</td><td>9,076</td><td>第二類</td><td>NT$ 29,470</td><td>NT$ 28.9</td><td>NT$ 320,300</td></tr>
-            <tr><td>新竹市</td><td>香山區</td><td>東香里、頂福里、香村里</td><td>4,629</td><td>第二類</td><td>NT$ 58,600</td><td>NT$ 19.6</td><td>NT$ 186,400</td></tr>
-            <tr><td>新竹縣</td><td>關西鎮</td><td>金山里、東山里</td><td>1,390</td><td>第一類</td><td>NT$ 65,900</td><td>NT$ 41.7</td><td>NT$ 244,900</td></tr>
-            <tr><td>台南市</td><td>官田區</td><td>官田里、隆田里、隆本里、渡拔里、東西庄里、二鎮里</td><td>4,200</td><td>第二類</td><td>NT$ 69,180</td><td>NT$ 15.2</td><td>NT$ 197,300</td></tr>
+            <tr><td>新竹市</td><td>北區</td><td>曲溪里</td><td>5,949</td><td>第一類</td><td>NT$ 492,000</td><td>NT$ 1,580</td><td>NT$ 9,891,420</td></tr>
+            <tr><td>新竹市</td><td>東區</td><td>明湖里、柴橋里</td><td>13,972</td><td>第一類</td><td>NT$ 518,000</td><td>NT$ 1,640</td><td>NT$ 23,432,080</td></tr>
+            <tr><td>新竹市</td><td>東區</td><td>湖濱里、高峰里</td><td>9,076</td><td>第二類</td><td>NT$ 476,000</td><td>NT$ 410</td><td>NT$ 4,197,160</td></tr>
+            <tr><td>新竹市</td><td>香山區</td><td>東香里、頂福里、香村里</td><td>4,629</td><td>第二類</td><td>NT$ 527,000</td><td>NT$ 390</td><td>NT$ 2,332,310</td></tr>
+            <tr><td>新竹縣</td><td>關西鎮</td><td>金山里、東山里</td><td>1,390</td><td>第一類</td><td>NT$ 501,000</td><td>NT$ 1,720</td><td>NT$ 2,891,800</td></tr>
+            <tr><td>台南市</td><td>官田區</td><td>官田里、隆田里、隆本里、渡拔里、東西庄里、二鎮里</td><td>4,200</td><td>第二類</td><td>NT$ 489,000</td><td>NT$ 420</td><td>NT$ 2,253,000</td></tr>
           </tbody>
         </table>
         </div>
@@ -1107,6 +1140,12 @@
 </div>
 
 <script>
+  function toggleRegisterDetail(button){
+    const detail = document.getElementById('registerDetail');
+    const open = detail.classList.toggle('open');
+    button.textContent = open ? '收合村里設籍人數清單' : '查看村里設籍人數清單';
+  }
+
   function filterByCategory(){
     const val = document.getElementById('t4CatFilter').value;
     document.querySelectorAll('#t4Table tbody tr').forEach(tr=>{
