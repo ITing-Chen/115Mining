@@ -410,7 +410,7 @@
   .drop-files li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--border);word-break:break-all;}
   .drop-error{color:#c0392b;font-size:12px;margin:6px 0 0;}
   .drop-error:empty{display:none;}
-  .ocr-upload-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px;}
+  .ocr-upload-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px;}
   .ocr-upload-grid h6{margin:0 0 6px;font-size:12.5px;color:var(--teal-dark);}
   @media(max-width:760px){.ocr-upload-grid{grid-template-columns:1fr;}}
   #ocrPanel .btn:disabled{opacity:.55;cursor:not-allowed;}
@@ -485,10 +485,11 @@
         </div>
         <div class="track-box">
           <h5>上傳掃描檔</h5>
-          <p class="hint">選擇里別後即可上傳。戶政設籍、住址變更及死亡名冊請分開上傳，各類可拖曳或選擇多個 PDF、JPG、PNG 檔案；建議解析度 300 DPI 以上，單檔上限 20 MB。</p>
+          <p class="hint">選擇里別後即可上傳。戶政設籍、住址變更、遷出及死亡名冊請分開上傳，各類可拖曳或選擇多個 PDF、JPG、PNG 檔案；建議解析度 300 DPI 以上，單檔上限 20 MB。</p>
           <div class="ocr-upload-grid">
             <div><h6>戶政設籍名冊（必填）</h6><div class="drop-zone" data-ocr-type="register" data-accept=".pdf,.jpg,.jpeg,.png" data-max-mb="20" tabindex="0" role="button" aria-disabled="true">拖曳檔案至此，或點選選擇</div></div>
             <div><h6>住址變更名冊</h6><div class="drop-zone" data-ocr-type="moves" data-accept=".pdf,.jpg,.jpeg,.png" data-max-mb="20" tabindex="0" role="button" aria-disabled="true">拖曳檔案至此，或點選選擇</div></div>
+            <div><h6>遷出名冊</h6><div class="drop-zone" data-ocr-type="moveouts" data-accept=".pdf,.jpg,.jpeg,.png" data-max-mb="20" tabindex="0" role="button" aria-disabled="true">拖曳檔案至此，或點選選擇</div></div>
             <div><h6>死亡名冊</h6><div class="drop-zone" data-ocr-type="deaths" data-accept=".pdf,.jpg,.jpeg,.png" data-max-mb="20" tabindex="0" role="button" aria-disabled="true">拖曳檔案至此，或點選選擇</div></div>
           </div>
           <div class="track-actions"><button type="button" id="ocrStart" class="btn btn-primary btn-sm" onclick="runOcrDemo()" disabled>開始辨識</button></div>
@@ -2825,7 +2826,7 @@
   }
 
   // 戶政名冊影像辨識
-  const OCR_TYPES = { register: '戶政設籍名冊', moves: '住址變更名冊', deaths: '死亡名冊' };
+  const OCR_TYPES = { register: '戶政設籍名冊', moves: '住址變更名冊', moveouts: '遷出名冊', deaths: '死亡名冊' };
   const ocrZones = Object.fromEntries(Array.from(document.querySelectorAll('#ocrPanel [data-ocr-type]'), zone => [zone.dataset.ocrType, zone]));
   let ocrRecords = [];
   Object.values(ocrZones).forEach(zone => setupDropZone(zone, resetOcrResult));
@@ -2904,6 +2905,9 @@
         address: county + town + village + '1鄰○○街8號', type: 'moves', change: '遷入', source: source('moves', 1)
       });
     }
+    if(ocrZones.moveouts.files.length){
+      records.push({ ...register[4], type: 'moveouts', source: source('moveouts', 0) });
+    }
     if(ocrZones.deaths.files.length){
       records.push({ ...register[8], type: 'deaths', source: source('deaths', 0) });
       records.push({ ...register[9], id: register[9].id.slice(0, 9), type: 'deaths', source: source('deaths', 1) });
@@ -2957,7 +2961,7 @@
     const town = document.getElementById('ocrTown').value;
     const village = document.getElementById('ocrVillage').value;
     const active = ocrRecords.filter(record => !record.excluded);
-    const removedIds = new Set(active.filter(record => record.type === 'deaths' || record.change === '遷出').map(record => record.id));
+    const removedIds = new Set(active.filter(record => record.type === 'deaths' || record.type === 'moveouts' || record.change === '遷出').map(record => record.id));
     const roster = new Map();
     active.filter(record => record.type === 'register' || record.change === '遷入').forEach(record => {
       if(!removedIds.has(record.id)) roster.set(record.id, { village: record.village, neighborhood: record.neighborhood, name: record.name, id: record.id, address: record.address });
