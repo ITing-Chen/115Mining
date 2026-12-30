@@ -1838,7 +1838,7 @@
         </div>
         <div class="table-scroll">
           <table class="table-ui" id="recipientSearchResults">
-            <thead><tr><th class="col-no">編號</th><th>縣市</th><th>鄉鎮市區</th><th>行政村（里）</th><th>受領人姓名</th><th>統一編號／身分證字號</th><th class="col-num">應領金額</th></tr></thead>
+            <thead><tr><th class="col-no">頁數</th><th class="col-no">編號</th><th>縣市</th><th>鄉鎮市區</th><th>行政村（里）</th><th>受領人姓名</th><th>統一編號／身分證字號</th><th class="col-num">應領金額</th></tr></thead>
             <tbody id="recipientSearchRows"></tbody>
           </table>
         </div>
@@ -2314,6 +2314,7 @@
     const number = String(index + 1).padStart(3, '0');
     return [...recipientDistricts[index % recipientDistricts.length], '示範受領人 ' + number, 'DEMO-' + number, '—'];
   });
+  const RECIPIENT_ROWS_PER_PAGE = 14;
   let recipientFilters = [];
   let recipientPage = 1;
 
@@ -2328,8 +2329,16 @@
     const added = Array.from(recipientSupplement.rows)
       .filter(row => row !== recipientSupplementEmpty)
       .map(row => Array.from(row.cells).slice(0, 6).map(cell => cell.textContent));
-    const matches = [...demoRecipients, ...added].filter(values =>
-      recipientFilters.every((filter, index) => values[index].toLowerCase().includes(filter))
+    // 頁數與編號依各村里名冊順序固定，每頁 14 筆，與紙本名冊對照
+    const counters = new Map();
+    const numbered = [...demoRecipients, ...added].map(values => {
+      const village = values.slice(0, 3).join('|');
+      const index = counters.get(village) || 0;
+      counters.set(village, index + 1);
+      return [Math.floor(index / RECIPIENT_ROWS_PER_PAGE) + 1, index % RECIPIENT_ROWS_PER_PAGE + 1, ...values];
+    });
+    const matches = numbered.filter(values =>
+      recipientFilters.every((filter, index) => values[index + 2].toLowerCase().includes(filter))
     );
     const pageSize = Number(document.getElementById('recipientPageSize').value);
     const total = matches.length;
@@ -2337,17 +2346,19 @@
     recipientPage = Math.min(pages, Math.max(1, page));
     const start = (recipientPage - 1) * pageSize;
     const end = Math.min(start + pageSize, total);
-    const rows = matches.slice(start, end).map((values, offset) => {
+    const rows = matches.slice(start, end).map(([paperPage, number, ...values]) => {
       const row = createRecipientCells(values);
-      const number = row.insertCell(0);
-      number.className = 'col-no';
-      number.textContent = start + offset + 1;
+      [number, paperPage].forEach(value => {
+        const cell = row.insertCell(0);
+        cell.className = 'col-no';
+        cell.textContent = value;
+      });
       return row;
     });
     if(!total){
       const row = document.createElement('tr');
       const cell = row.insertCell();
-      cell.colSpan = 7;
+      cell.colSpan = 8;
       cell.textContent = '查無符合條件的受領人。';
       rows.push(row);
     }
